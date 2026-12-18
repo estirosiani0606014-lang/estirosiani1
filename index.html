@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f8fc">
+    <meta name="description" content="Dashboard layanan pasien Estirosiani.">
+    <title>Estirosiani Care — Dashboard</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23edf4ff'/%3E%3Cpath d='M20 10v20M10 20h20' stroke='%23477ef2' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+        <a class="brand" href="#" aria-label="Estirosiani Care, beranda" data-view="dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><path d="M20 8v24M8 20h24" /><circle cx="20" cy="20" r="16" /></svg>
+          </span>
+          <span class="brand-copy"><strong>estirosiani</strong><small>CARE DASHBOARD</small></span>
+        </a>
+
+        <div class="nav-label">MENU UTAMA</div>
+        <nav class="main-nav">
+          <button class="nav-item is-active" type="button" data-view="dashboard">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" type="button" data-view="patients">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6m3-3h-6"/></svg>
+            <span>Data pasien</span>
+          </button>
+          <button class="nav-item" type="button" data-view="register">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18m-9 3v5m-2.5-2.5h5"/></svg>
+            <span>Pendaftaran</span>
+            <span class="nav-badge">+</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.1 1.9c-1 .8-1.7 1.2-1.7 2.6m0 3h.01"/></svg>
+            </span>
+            <strong>Butuh bantuan?</strong>
+            <p>Hubungi administrator untuk bantuan penggunaan.</p>
+            <a href="mailto:admin@estirosiani.example">Hubungi kami <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="profile-mini">
+            <span class="avatar avatar-lilac">E</span>
+            <span class="profile-copy"><strong>Estirosiani</strong><small>Administrator</small></span>
+            <button class="icon-button profile-menu" type="button" aria-label="Menu profil"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="sidebar-scrim" id="sidebarScrim"></div>
+      <main class="main-content">
+        <header class="topbar">
+          <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Buka navigasi" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="breadcrumb"><span>Halaman</span><span class="crumb-divider">/</span><strong id="breadcrumbCurrent">Dashboard</strong></div>
+          <div class="topbar-actions">
+            <span class="today-label" id="todayLabel"></span>
+            <button class="icon-button notification-button" type="button" aria-label="Notifikasi" title="Tidak ada notifikasi baru">
+              <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg><i></i>
+            </button>
+            <span class="avatar avatar-photo" aria-label="Profil Estirosiani">E</span>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="view-panel" id="dashboardView">
+            <div class="welcome-row">
+              <div>
+                <p class="eyebrow"><span class="eyebrow-dot"></span> RUANG KERJA ANDA</p>
+                <h1>Selamat datang, Estirosiani <span class="wave" aria-hidden="true">✦</span></h1>
+                <p class="page-subtitle">Pantau pendaftaran dan kelola informasi pasien dengan mudah.</p>
+              </div>
+              <button class="button button-primary" type="button" data-view="register">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg>
+                Daftarkan pasien
+              </button>
+            </div>
+
+            <section class="welcome-card" aria-label="Sapaan">
+              <div class="welcome-card-copy">
+                <span class="welcome-kicker">LAYANAN YANG LEBIH PERSONAL</span>
+                <h2>Mulai hari dengan<br>pelayanan terbaik.</h2>
+                <p>Setiap langkah kecil membantu pasien merasa lebih nyaman.</p>
+                <button class="text-link" type="button" data-view="register">Buat pendaftaran <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="welcome-art" aria-hidden="true">
+                <div class="art-sun"></div><div class="art-circle"></div>
+                <div class="art-card art-card-one"><span class="art-card-icon">+</span><span><i></i><i></i></span></div>
+                <div class="art-card art-card-two"><span class="art-heart">♥</span><span class="art-lines"><i></i><i></i></span></div>
+                <div class="art-person"><div class="person-hair"></div><div class="person-face"></div><div class="person-body"></div><div class="person-coat"></div></div>
+                <div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div>
+              </div>
+              <span class="welcome-sparkle sparkle-one">✳</span><span class="welcome-sparkle sparkle-two">✦</span>
+            </section>
+
+            <div class="section-heading">
+              <div><h2>Ringkasan</h2><p>Ikhtisar data pada sesi ini</p></div>
+              <span class="session-pill"><span></span> Sesi aktif</span>
+            </div>
+            <div class="stats-grid">
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-icon icon-blue"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6m3-3h-6"/></svg></span><span class="stat-caption">Seluruh sesi</span></div>
+                <strong class="stat-value" id="totalPatients">0</strong><span class="stat-note">Pasien terdaftar</span>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-icon icon-peach"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span><span class="stat-caption">Hari ini</span></div>
+                <strong class="stat-value" id="todayPatients">0</strong><span class="stat-note">Pendaftaran baru</span>
+              </article>
+              <article class="stat-card">
+                <div class="stat-top"><span class="stat-icon icon-mint"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="stat-caption">Tersimpan</span></div>
+                <strong class="stat-value" id="savedPatients">0</strong><span class="stat-note">Di tab ini saja</span>
+              </article>
+            </div>
+
+            <div class="content-grid">
+              <section class="panel recent-panel">
+                <div class="panel-heading">
+                  <div><h2>Pasien terbaru</h2><p>Daftar pendaftaran dalam sesi ini</p></div>
+                  <button class="subtle-button" type="button" data-view="patients">Lihat semua <span aria-hidden="true">→</span></button>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>NAMA PASIEN</th><th>TANGGAL DAFTAR</th><th>JENIS KUNJUNGAN</th><th>STATUS</th></tr></thead>
+                    <tbody id="recentPatients">
+                      <tr><td colspan="4"><div class="empty-state"><span class="empty-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M19 8v6m3-3h-6"/></svg></span><strong>Belum ada pendaftaran</strong><span>Data yang Anda tambahkan akan muncul di sini.</span><button class="text-link" type="button" data-view="register">Tambah pasien pertama <span aria-hidden="true">→</span></button></div></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+              <aside class="panel quick-panel">
+                <div class="panel-heading"><div><h2>Akses cepat</h2><p>Yang bisa Anda lakukan</p></div></div>
+                <button class="quick-link" type="button" data-view="register"><span class="quick-icon quick-icon-blue"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6m3-3h-6"/></svg></span><span><strong>Tambah pasien</strong><small>Isi formulir pendaftaran</small></span><span class="quick-arrow">→</span></button>
+                <button class="quick-link" type="button" data-view="patients"><span class="quick-icon quick-icon-peach"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/></svg></span><span><strong>Lihat data pasien</strong><small>Telusuri daftar pendaftaran</small></span><span class="quick-arrow">→</span></button>
+                <div class="privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg><span><strong>Privasi data</strong><small>Data demo hanya tersedia selama tab ini terbuka.</small></span></div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="view-panel is-hidden" id="registerView">
+            <div class="page-heading">
+              <p class="eyebrow"><span class="eyebrow-dot"></span> PENDAFTARAN</p>
+              <h1>Formulir data pasien</h1>
+              <p class="page-subtitle">Lengkapi informasi berikut untuk mencatat pendaftaran baru.</p>
+            </div>
+            <div class="form-layout">
+              <form class="panel patient-form" id="patientForm">
+                <div class="form-section-heading"><span class="form-step">01</span><div><h2>Informasi pasien</h2><p>Informasi dasar untuk keperluan pendaftaran.</p></div></div>
+                <div class="form-grid">
+                  <label class="field field-full"><span>Nama lengkap <b>*</b></span><input name="name" type="text" autocomplete="name" placeholder="Masukkan nama lengkap" required maxlength="100"><small>Gunakan nama sesuai identitas pasien.</small></label>
+                  <label class="field"><span>Tanggal lahir <b>*</b></span><input name="birthDate" type="date" required></label>
+                  <label class="field"><span>Jenis kelamin <b>*</b></span><select name="gender" required><option value="" disabled selected>Pilih jenis kelamin</option><option value="Perempuan">Perempuan</option><option value="Laki-laki">Laki-laki</option><option value="Tidak disebutkan">Tidak ingin menyebutkan</option></select></label>
+                  <label class="field"><span>Nomor telepon <b>*</b></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Contoh: 0812 3456 7890" required minlength="8" maxlength="20"><small>Hanya digunakan untuk keperluan komunikasi pendaftaran.</small></label>
+                  <label class="field"><span>Tanggal kunjungan <b>*</b></span><input name="visitDate" type="date" required></label>
+                  <label class="field field-full"><span>Alamat</span><textarea name="address" autocomplete="street-address" rows="3" placeholder="Masukkan alamat pasien (opsional)" maxlength="300"></textarea></label>
+                </div>
+                <div class="form-divider"></div>
+                <div class="form-section-heading"><span class="form-step form-step-soft">02</span><div><h2>Informasi kunjungan</h2><p>Catat keperluan kunjungan pasien.</p></div></div>
+                <div class="form-grid">
+                  <label class="field"><span>Jenis kunjungan <b>*</b></span><select name="visitType" required><option value="" disabled selected>Pilih jenis kunjungan</option><option value="Pemeriksaan umum">Pemeriksaan umum</option><option value="Konsultasi">Konsultasi</option><option value="Kontrol">Kontrol</option><option value="Lainnya">Lainnya</option></select></label>
+                  <label class="field"><span>Keluhan singkat</span><input name="complaint" type="text" placeholder="Contoh: konsultasi rutin (opsional)" maxlength="140"></label>
+                </div>
+                <p class="form-demo-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg> Demo antarmuka: data tidak dikirim atau disimpan permanen. Jangan masukkan informasi pasien yang sebenarnya.</p>
+                <div class="form-actions"><button class="button button-outline" id="cancelForm" type="button">Batal</button><button class="button button-primary" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg>Simpan pendaftaran</button></div>
+              </form>
+              <aside class="form-aside">
+                <div class="panel form-tip"><span class="tip-icon"><svg viewBox="0 0 24 24"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="m19 14 1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1 1-2.5Z"/></svg></span><h3>Catatan pendaftaran</h3><p>Pastikan informasi yang dimasukkan sudah benar. Isian bertanda <b>*</b> wajib dilengkapi.</p></div>
+                <div class="panel form-tip form-tip-safety"><span class="tip-icon tip-icon-green"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Privasi tetap utama</h3><p>Halaman ini merupakan prototipe tampilan, bukan sistem rekam medis atau penyimpanan data klinis.</p></div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="view-panel is-hidden" id="patientsView">
+            <div class="page-heading page-heading-row">
+              <div><p class="eyebrow"><span class="eyebrow-dot"></span> DIREKTORI</p><h1>Data pasien</h1><p class="page-subtitle">Pendaftaran yang tercatat selama sesi ini.</p></div>
+              <button class="button button-primary" type="button" data-view="register"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg>Tambah pasien</button>
+            </div>
+            <section class="panel directory-panel">
+              <div class="directory-toolbar">
+                <div><h2>Daftar pendaftaran</h2><p id="patientCountLabel">0 pasien</p></div>
+                <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="patientSearch" type="search" placeholder="Cari nama pasien..." aria-label="Cari nama pasien"></label>
+              </div>
+              <div class="table-wrap">
+                <table class="directory-table"><thead><tr><th>NAMA PASIEN</th><th>NOMOR TELEPON</th><th>TANGGAL KUNJUNGAN</th><th>JENIS KUNJUNGAN</th></tr></thead><tbody id="patientRows"><tr><td colspan="4"><div class="empty-state"><span class="empty-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg></span><strong>Belum ada data pasien</strong><span>Pendaftaran yang dibuat akan tampil di sini selama tab terbuka.</span></div></td></tr></tbody></table>
+              </div>
+            </section>
+            <p class="directory-disclaimer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg> Data hanya berada di memori sesi browser ini, tidak tersimpan permanen.</p>
+          </section>
+
+          <footer class="page-footer"><span>© <span id="currentYear"></span> Estirosiani Care</span><span>Dibuat dengan <span class="footer-heart" aria-label="sepenuh hati">♥</span> untuk layanan yang lebih baik</span></footer>
+        </div>
+      </main>
+      <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-check">✓</span><span id="toastMessage">Pendaftaran berhasil ditambahkan.</span><button id="toastClose" type="button" aria-label="Tutup notifikasi">×</button></div>
+    </div>
+  </body>
+</html>
